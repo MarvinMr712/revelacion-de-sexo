@@ -539,6 +539,7 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   font-weight: 500;
   letter-spacing: .28em;
   font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  line-height: 1;
   padding-left: .28em;
 }
 .fecha-fila {
@@ -546,7 +547,7 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 3.4vw, 22px);
-  margin-top: .1rem;
+  margin-top: -.6rem;
 }
 .fecha-dia-semana, .fecha-hora {
   font-family: var(--f-serif);
@@ -666,7 +667,7 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   position: absolute;
   left: 1%;
   top: 11cqw;
-  width: 34%;
+  width: clamp(140px, 34%, 206px);
   z-index: 3;
   pointer-events: none;
   filter: drop-shadow(0 6px 8px rgba(90, 64, 54, .2));
@@ -711,6 +712,20 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   transition: background .2s, color .2s, transform .2s;
 }
 .btn:hover, .btn:focus-visible { background: var(--dorado); color: #fff; transform: translateY(-1px); outline: none; }
+
+.confirmar-botones {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+.confirmar-botones .btn {
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .bloques {
   position: absolute;
@@ -899,6 +914,10 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
 @media (max-width: 380px) {
   .columna { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
   .cuenta { padding: 12px 10px 14px; }
+}
+
+@media (max-width: 360px) {
+  .confirmar-botones .btn { font-size: .58rem; letter-spacing: .04em; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {

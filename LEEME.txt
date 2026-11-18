@@ -11,8 +11,9 @@ QUÉ EDITAR
 Todo lo editable está al inicio de js/script.js, dentro de CONFIG:
  - fecha y hora del evento (también mueve la cuenta regresiva)
  - ubicacion: texto y enlace de Google Maps (si lo dejas vacío, busca la dirección)
- - whatsapp: número para el botón "CONFIRMA AQUI" (con código de país, sin +)
-   Mientras el número esté vacío, el botón muestra un aviso en vez de abrir WhatsApp.
+ - whatsapp: números para los botones "Confirmar con mamá" y "Confirmar con papá"
+   (con código de país, sin +). Mientras un número esté vacío, su botón muestra
+   un aviso en vez de abrir WhatsApp.
 
 NOTA: las tipografías (Pinyon Script, Cormorant Garamond, Jost) se cargan desde
 Google Fonts, por eso hace falta internet para verlas con su estilo exacto.

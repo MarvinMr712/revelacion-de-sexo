@@ -26,10 +26,11 @@ const CONFIG = {
   },
 
   /* CONFIRMAR ASISTENCIA (WhatsApp) ─────────────────────────
-     Número con código de país y sin "+" ni espacios.
+     Números con código de país y sin "+" ni espacios.
      Ejemplo Perú: "51987654321"                                */
   whatsapp: {
-    numero: "51904466981",
+    mama: "51904466981",
+    papa: "51934928528",
     mensaje: "¡Hola! Confirmo mi asistencia a la Revelación de Sexo. ¡Será un gusto acompañarlos en este día tan especial!"
   }
 };
@@ -116,17 +117,20 @@ const CONFIG = {
     $("#btnUbicacion").href = urlMapa;
 
     const w = CONFIG.whatsapp;
-    const btn = $("#btnConfirmar");
-    const numero = (w.numero || "").replace(/\D/g, "");
-    if (numero) {
-      btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(w.mensaje)}`;
-    } else {
-      btn.removeAttribute("target");
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        avisar("Falta configurar el número de WhatsApp en js/script.js (CONFIG → whatsapp → numero).");
-      });
-    }
+    const enlazar = (btn, numero) => {
+      const limpio = (numero || "").replace(/\D/g, "");
+      if (limpio) {
+        btn.href = `https://wa.me/${limpio}?text=${encodeURIComponent(w.mensaje)}`;
+      } else {
+        btn.removeAttribute("target");
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          avisar("Falta configurar el número de WhatsApp en js/script.js (CONFIG → whatsapp).");
+        });
+      }
+    };
+    enlazar($("#btnConfirmarMama"), w.mama);
+    enlazar($("#btnConfirmarPapa"), w.papa);
   }
 
   /* ---------- Mensajito de audio ---------- */
