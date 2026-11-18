@@ -81,6 +81,27 @@
             <span class="ba" aria-hidden="true">BA</span>
             <span class="by" aria-hidden="true">BY</span>
           </h2>
+
+          <div class="mensaje-audio" id="mensajeAudio">
+            <img class="audio-estrella audio-estrella-izq" src="img/estrella.png" alt="" aria-hidden="true">
+            <img class="audio-estrella audio-estrella-der" src="img/estrella.png" alt="" aria-hidden="true">
+            <span class="audio-corazon" aria-hidden="true">
+              <svg viewBox="0 0 24 22" width="18" height="16"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.2A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="currentColor"/></svg>
+            </span>
+            <p class="audio-titulo">Mis papis te quieren dar un mensajito</p>
+            <p class="audio-sub">Dale play y escúchalo con cariño</p>
+            <button class="audio-play" id="btnAudio" type="button" aria-label="Reproducir mensajito de audio">
+              <svg class="audio-ico audio-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z" fill="currentColor"/></svg>
+              <svg class="audio-ico audio-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="audio-linea" aria-hidden="true"><span id="audioProgreso"></span></div>
+            <div class="audio-tiempo">
+              <span id="audioActual">0:00</span>
+              <span id="audioDuracion">0:00</span>
+            </div>
+            <audio id="audioBebe" src="audio/bebe.mpeg" preload="metadata"></audio>
+          </div>
+
           <p class="agradecimiento">
             Agradecemos a Dios por este milagro que llena nuestro hogar de ilusión.
             Un corazón pequeñito crece dentro de mami y rodeado de mucho amor
@@ -164,10 +185,41 @@
         <!-- Dress code y regalo -->
         <section class="detalles reveal">
           <h3 class="script">Dress Code</h3>
-          <p class="dress">ASISTIR CON PRENDAS DE COLOR BEIGE O BLANCO</p>
-          <h3 class="script">Regalo</h3>
-          <p class="team team-nina">TEAM NIÑA: TRAER PAÑITOS HÚMEDOS DE RECIÉN NACIDO</p>
-          <p class="team team-nino">TEAM NIÑO: TRAER PAÑALES DE TODAS LAS TALLAS</p>
+          <p class="dress">Te invitamos a acompañarnos con prendas en tonos beige o blanco; queremos vernos muy lindos en este día tan especial.</p>
+
+          <div class="dinamica">
+            <h3 class="script">La dinámica</h3>
+            <p class="dinamica-intro">Como un juego para celebrar a nuestro bebé, formamos dos equipos. Elige el tuyo y trae tu detalle:</p>
+            <div class="teams">
+              <div class="team team-nina">
+                <span class="team-nombre">
+                  <svg viewBox="0 0 24 22" width="14" height="13" aria-hidden="true"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.2A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="currentColor"/></svg>
+                  Team Niña
+                </span>
+                <span class="team-detalle">Pañitos húmedos de recién nacido</span>
+              </div>
+              <div class="team team-nino">
+                <span class="team-nombre">
+                  <svg viewBox="0 0 24 22" width="14" height="13" aria-hidden="true"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.2A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="currentColor"/></svg>
+                  Team Niño
+                </span>
+                <span class="team-detalle">Pañales de todas las tallas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="regalos-aparte">
+            <span class="regalos-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4.5" rx="1"/>
+                <path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5"/>
+                <path d="M12 8v13"/>
+                <path d="M12 8S10.4 3.6 7.9 4.6 8 8 12 8zM12 8s1.6-4.4 4.1-3.4S16 8 12 8z"/>
+              </svg>
+            </span>
+            <h4 class="script">Regalos aparte</h4>
+            <p>La dinámica de Team Niña y Team Niño es solo un juego para celebrar juntos. Si además deseas traernos un regalo, lo recibiremos con mucho cariño; pero tu compañía es el mejor regalo.</p>
+          </div>
         </section>
 
         <footer class="pie">

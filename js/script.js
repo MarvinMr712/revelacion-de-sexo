@@ -129,6 +129,67 @@ const CONFIG = {
     }
   }
 
+  /* ---------- Mensajito de audio ---------- */
+  function configurarAudio() {
+    const audio = $("#audioBebe");
+    const btn = $("#btnAudio");
+    const caja = $("#mensajeAudio");
+    const progreso = $("#audioProgreso");
+    const actual = $("#audioActual");
+    const duracion = $("#audioDuracion");
+    if (!audio || !btn) return;
+
+    const formato = (seg) => {
+      if (!isFinite(seg) || seg < 0) seg = 0;
+      const m = Math.floor(seg / 60);
+      const s = Math.floor(seg % 60);
+      return `${m}:${pad(s)}`;
+    };
+
+    audio.addEventListener("loadedmetadata", () => {
+      duracion.textContent = formato(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      actual.textContent = formato(audio.currentTime);
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      progreso.style.width = pct + "%";
+    });
+
+    audio.addEventListener("play", () => {
+      caja.classList.add("reproduciendo");
+      btn.setAttribute("aria-label", "Pausar mensajito de audio");
+    });
+
+    audio.addEventListener("pause", () => {
+      caja.classList.remove("reproduciendo");
+      btn.setAttribute("aria-label", "Reproducir mensajito de audio");
+    });
+
+    audio.addEventListener("ended", () => {
+      caja.classList.remove("reproduciendo");
+      btn.setAttribute("aria-label", "Reproducir mensajito de audio");
+      progreso.style.width = "0%";
+      actual.textContent = "0:00";
+      audio.currentTime = 0;
+    });
+
+    audio.addEventListener("error", () => {
+      duracion.textContent = "--:--";
+    });
+
+    btn.addEventListener("click", () => {
+      if (audio.paused) {
+        const reproduccion = audio.play();
+        if (reproduccion && reproduccion.catch) {
+          reproduccion.catch(() => avisar("No se pudo reproducir el mensajito de audio."));
+        }
+      } else {
+        audio.pause();
+      }
+    });
+  }
+
   let avisoTimer;
   function avisar(texto) {
     let a = $(".aviso");
@@ -225,6 +286,7 @@ const CONFIG = {
   /* ---------- Inicio ---------- */
   pintarFecha();
   configurarEnlaces();
+  configurarAudio();
   crearEstrellas();
   actualizarCuenta();
   setInterval(actualizarCuenta, 1000);

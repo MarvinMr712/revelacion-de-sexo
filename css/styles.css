@@ -329,6 +329,119 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   text-wrap: balance;
 }
 
+/* ---- Mensajito de audio ---- */
+.mensaje-audio {
+  position: relative;
+  width: min(100%, 310px);
+  margin: clamp(.9rem, 3.5vw, 1.5rem) auto 0;
+  padding: .95rem 1rem .8rem;
+  background: linear-gradient(180deg, #fffdf9, #f7eee2);
+  border: 1px solid rgba(179, 137, 79, .35);
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(90, 64, 54, .12);
+}
+
+.audio-estrella {
+  position: absolute;
+  width: 24px;
+  opacity: .75;
+  pointer-events: none;
+}
+.audio-estrella-izq { top: -11px; left: -8px; }
+.audio-estrella-der { right: -7px; bottom: -9px; width: 20px; opacity: .55; }
+
+.audio-corazon { display: inline-flex; color: var(--malva); }
+
+.audio-titulo {
+  margin-top: .2rem;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.02rem, 3.9vw, 1.25rem);
+  line-height: 1.3;
+  color: #8f5f5c;
+  text-wrap: balance;
+}
+
+.audio-sub {
+  margin-top: .15rem;
+  font-size: clamp(.6rem, 2.4vw, .7rem);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #a38674;
+}
+
+.audio-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: .75rem auto .55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #bd8493, #8a5c5f);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(138, 92, 95, .32);
+  transition: transform .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.audio-play::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid rgba(179, 137, 79, .5);
+  border-radius: 50%;
+  animation: audio-pulso 2.8s ease-in-out infinite;
+}
+.audio-play:hover,
+.audio-play:focus-visible {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 22px rgba(138, 92, 95, .4);
+  outline: none;
+}
+.audio-play:focus-visible { outline: 3px solid var(--dorado); outline-offset: 6px; }
+
+.audio-ico { width: 26px; height: 26px; display: none; }
+.audio-ico-play { display: block; margin-left: 3px; }
+.mensaje-audio.reproduciendo .audio-ico-play { display: none; }
+.mensaje-audio.reproduciendo .audio-ico-pause { display: block; }
+.mensaje-audio.reproduciendo .audio-play::before { animation: none; border-color: rgba(179, 137, 79, .75); }
+
+.audio-linea {
+  width: 84%;
+  height: 4px;
+  margin: 0 auto .35rem;
+  border-radius: 999px;
+  background: rgba(138, 92, 95, .16);
+  overflow: hidden;
+}
+.audio-linea span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rosa), var(--dorado));
+  transition: width .12s linear;
+}
+.audio-tiempo {
+  display: flex;
+  justify-content: space-between;
+  width: 84%;
+  margin: 0 auto;
+  font-size: .62rem;
+  letter-spacing: .12em;
+  color: #a38674;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes audio-pulso {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50%      { transform: scale(1.12); opacity: .35; }
+}
+
 /* ---- Foto principal ---- */
 .marco-foto {
   width: min(64%, 330px);
@@ -631,26 +744,102 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   color: var(--cafe);
 }
 .dress {
-  max-width: 28ch;
+  max-width: 30ch;
   margin: .2rem auto 1rem;
+  font-family: var(--f-serif);
+  font-style: italic;
   font-weight: 500;
-  letter-spacing: .04em;
-  font-size: clamp(.82rem, 3.3vw, 1.05rem);
-  line-height: 1.5;
+  font-size: clamp(.95rem, 4vw, 1.2rem);
+  line-height: 1.45;
   color: #9c7a63;
   text-wrap: balance;
 }
-.team {
-  max-width: 34ch;
-  margin: .55rem auto 0;
-  font-weight: 600;
-  letter-spacing: .04em;
-  font-size: clamp(.72rem, 3vw, .95rem);
-  line-height: 1.5;
+
+.dinamica { margin-top: clamp(1.3rem, 5vw, 2.1rem); }
+.dinamica-intro {
+  max-width: 32ch;
+  margin: .2rem auto 1rem;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(.88rem, 3.6vw, 1.05rem);
+  line-height: 1.45;
+  color: #8f6f5e;
   text-wrap: balance;
 }
-.team-nina { color: #c04a8a; }
-.team-nino { color: var(--azul); }
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 14px);
+}
+.team {
+  flex: 1 1 135px;
+  max-width: 220px;
+  padding: .8rem .7rem .85rem;
+  border: 1px solid rgba(179, 137, 79, .28);
+  border-radius: 14px;
+}
+.team-nina {
+  color: #c04a8a;
+  background: rgba(192, 74, 138, .055);
+  border-color: rgba(192, 74, 138, .35);
+}
+.team-nino {
+  color: var(--azul);
+  background: rgba(46, 70, 200, .05);
+  border-color: rgba(46, 70, 200, .32);
+}
+.team-nombre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  font-size: clamp(.68rem, 2.8vw, .82rem);
+  text-transform: uppercase;
+}
+.team-nombre svg { flex: none; }
+.team-detalle {
+  display: block;
+  margin-top: .35rem;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(.82rem, 3.2vw, .98rem);
+  line-height: 1.35;
+  color: #7d6250;
+  text-wrap: balance;
+}
+
+/* ---- Regalos aparte ---- */
+.regalos-aparte {
+  max-width: 34ch;
+  margin: clamp(1.2rem, 5vw, 2rem) auto 0;
+  padding: 1rem 1.15rem 1.05rem;
+  background: rgba(255, 253, 249, .55);
+  border: 1px dashed rgba(179, 137, 79, .55);
+  border-radius: 16px;
+}
+.regalos-icono { display: inline-flex; color: var(--dorado); }
+.regalos-aparte h4 {
+  margin: .15rem 0 0;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+  line-height: 1.05;
+  color: #8a5c5f;
+}
+.regalos-aparte p {
+  margin-top: .35rem;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(.85rem, 3.3vw, 1.05rem);
+  line-height: 1.5;
+  color: #8f6f5e;
+  text-wrap: balance;
+}
 
 /* ---- Pie ---- */
 .pie {
@@ -719,7 +908,7 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sello, .estrellas img { animation: none; }
+  .sello, .estrellas img, .audio-play::before { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   body.is-open .invitacion { animation: none; }
 }
