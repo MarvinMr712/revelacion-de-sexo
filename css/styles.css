@@ -543,12 +543,15 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
   padding-left: .28em;
 }
 .fecha-fila {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 3.4vw, 22px);
   margin-top: -.6rem;
 }
+.fecha-dia-semana { justify-self: end; }
+.fecha-hora { justify-self: start; }
 .fecha-dia-semana, .fecha-hora {
   font-family: var(--f-serif);
   font-weight: 600;
