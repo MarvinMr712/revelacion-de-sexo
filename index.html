@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Revelación de sexo</title>
+  <meta name="description" content="¡Mis papitos te invitan a descubrir esta sorpresa juntos! Revelación de sexo.">
+  <meta name="theme-color" content="#d3dccb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <noscript>
+    <style>
+      .portada { display: none !important; }
+      .invitacion { display: block !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-closed">
+
+  <div class="fondo" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ===================== PÁGINA 1 · EL SOBRE ===================== -->
+    <section class="portada" id="portada" aria-label="Portada">
+      <div class="escenario">
+
+        <div class="cabecera">
+          <img class="osito-globos" src="img/osito-globos.png" alt="Osito con globos" width="527" height="763">
+
+          <div class="titulo">
+            <h1>
+              <span class="script">Revelación de</span>
+              <span class="divisor" aria-hidden="true">
+                <i></i>
+                <svg viewBox="0 0 24 22" width="18" height="16"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.2A5.5 5.5 0 0 1 23 7c0 4.500-4 8-11 14z" fill="currentColor"/></svg>
+                <i></i>
+              </span>
+              <span class="genero">GÉNERO</span>
+            </h1>
+            <p class="subtitulo">UN HERMOSO BEBÉ VIENE EN CAMINO</p>
+          </div>
+        </div>
+
+        <div class="sobre" id="sobre">
+          <img class="sobre-img" src="img/sobre.png" alt="Sobre cerrado con un sello de corazón" width="592" height="401">
+          <button class="sello" id="sello" type="button" aria-label="Abrir el sobre para ver la invitación">
+            <img src="img/sello-corazon.png" alt="" width="300" height="300">
+          </button>
+          <img class="osita-globo" src="img/osita-globo.png" alt="Osita con un globo" width="306" height="323">
+        </div>
+
+        <p class="indicacion">DALE CLICK AL SOBRE PARA VER LA INVITACIÓN</p>
+        <span class="divisor chico" aria-hidden="true">
+          <i></i>
+          <svg viewBox="0 0 24 22" width="16" height="14"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.2A5.5 5.5 0 0 1 23 7c0 4.500-4 8-11 14z" fill="currentColor"/></svg>
+          <i></i>
+        </span>
+
+      </div>
+    </section>
+
+    <!-- ===================== PÁGINA 2 · LA INVITACIÓN ===================== -->
+    <section class="invitacion" id="invitacion" aria-label="Invitación">
+
+      <div class="estrellas" aria-hidden="true"></div>
+
+      <div class="columna">
+
+        <!-- Encabezado BABY -->
+        <header class="baby">
+          <h2 class="baby-titulo" aria-label="Baby">
+            <span class="g girl" aria-hidden="true">Girl</span>
+            <img src="img/osos-baby.png" alt="Ositos con globos" width="585" height="819">
+            <span class="g boy" aria-hidden="true">Boy</span>
+            <span class="ba" aria-hidden="true">BA</span>
+            <span class="by" aria-hidden="true">BY</span>
+          </h2>
+          <p class="agradecimiento">
+            Agradecemos a Dios por este milagro que llena nuestro hogar de ilusión.
+            Un corazón pequeñito crece dentro de mami y rodeado de mucho amor
+          </p>
+        </header>
+
+        <figure class="marco-foto reveal">
+          <img src="img/foto-embarazo.jpg" alt="Mami sosteniendo unos zapatitos y la ecografía" width="720" height="960">
+        </figure>
+
+        <div class="papitos reveal">
+          <p class="papitos-pre">MIS PAPITOS</p>
+          <p class="papitos-nombres">Itala y Edward</p>
+        </div>
+
+        <div class="fotos-par reveal">
+          <img src="img/foto-anillo.jpg" alt="La pareja vista a través de un anillo" width="734" height="1120" >
+          <img src="img/foto-pareja.jpg" alt="Itala y Edward abrazados" width="747" height="1120" >
+        </div>
+
+        <div class="pregunta reveal">
+          <p class="q-girl">¿Seré una hermosa princesa?</p>
+          <p class="q-o">O</p>
+          <p class="q-boy">¿Seré un bello príncipe?</p>
+        </div>
+
+        <figure class="eco reveal">
+          <img src="img/eco.jpg" alt="Ecografía del bebé" width="900" height="478" >
+        </figure>
+
+        <p class="invita reveal">¡MIS PAPITOS TE INVITAN A DESCUBRIR ESTA SORPRESA JUNTOS!</p>
+
+        <!-- Fecha -->
+        <div class="fecha reveal">
+          <p class="fecha-mes" id="fMes">DIC</p>
+          <div class="fecha-fila">
+            <span class="fecha-dia-semana" id="fSemana">SÁBADO</span>
+            <span class="fecha-dia" id="fDia">12</span>
+            <span class="fecha-hora" id="fHora">8:30 PM</span>
+          </div>
+        </div>
+
+        <!-- Cuenta regresiva -->
+        <div class="cuenta reveal" id="cuenta" role="timer" aria-live="off">
+          <p class="cuenta-titulo" id="cuentaTitulo">La espera se acabó, solo faltan....</p>
+          <div class="cuenta-cajas">
+            <div class="caja"><span class="num" id="cDias">00</span><span class="etq">DAYS</span></div>
+            <div class="caja"><span class="num" id="cHoras">00</span><span class="etq">HOURS</span></div>
+            <div class="caja"><span class="num" id="cMinutos">00</span><span class="etq">MINUTES</span></div>
+            <div class="caja"><span class="num" id="cSegundos">00</span><span class="etq">SECONDS</span></div>
+          </div>
+        </div>
+
+        <p class="pronto reveal">PRONTO SABRÁN LO QUE SOY</p>
+
+        <!-- Ubicación + Confirmar asistencia -->
+        <section class="lugar reveal" aria-label="Ubicación y confirmación">
+          <div class="lugar-caja">
+
+            <div class="arco">
+              <img class="brillos" src="img/brillos.png" alt="" aria-hidden="true">
+              <svg class="pin" viewBox="0 0 24 32" width="20" height="26" aria-hidden="true"><path d="M12 1C6 1 1.500 5.500 1.500 11.200 1.500 19 12 31 12 31s10.500-12 10.500-19.800C22.500 5.500 18 1 12 1zm0 14.500a4.300 4.300 0 1 1 0-8.600 4.300 4.300 0 0 1 0 8.600z" fill="currentColor"/></svg>
+              <h3 class="script">Ubicación</h3>
+              <address id="direccion">San Martín de Porres 679,<br>Villa María del Triunfo.</address>
+              <a class="btn" id="btnUbicacion" href="#" target="_blank" rel="noopener noreferrer">VER UBICACIÓN</a>
+            </div>
+
+            <img class="osito-gorra" src="img/osito-gorra.png" alt="Osito con gorra y globo" width="311" height="393" >
+
+            <div class="tarjeta">
+              <h3 class="script">Confirmar Asistencia</h3>
+              <svg class="wsp" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.020 3C8.840 3 3 8.830 3 16c0 2.300.600 4.500 1.750 6.450L3 29l6.700-1.720A13 13 0 0 0 16.020 29C23.200 29 29 23.170 29 16S23.200 3 16.020 3zm0 23.700a10.700 10.700 0 0 1-5.450-1.490l-.390-.230-3.980 1.020 1.060-3.880-.250-.400A10.600 10.600 0 0 1 5.300 16c0-5.900 4.810-10.700 10.720-10.700S26.700 10.100 26.700 16 21.930 26.700 16.020 26.700zm5.880-8c-.320-.160-1.900-.940-2.200-1.050-.290-.110-.510-.160-.720.160-.210.320-.830 1.050-1.020 1.260-.190.210-.380.240-.700.080-.320-.160-1.360-.500-2.590-1.590-.960-.850-1.600-1.900-1.790-2.220-.190-.320-.020-.500.140-.660.150-.140.320-.380.480-.570.160-.190.210-.320.320-.540.110-.210.050-.400-.030-.560-.080-.160-.720-1.730-.990-2.370-.260-.620-.520-.540-.720-.550h-.610c-.210 0-.560.080-.850.400-.290.320-1.120 1.090-1.120 2.660s1.150 3.090 1.310 3.300c.160.210 2.260 3.450 5.470 4.840.760.330 1.360.530 1.820.680.770.240 1.460.210 2.010.130.610-.090 1.900-.780 2.170-1.530.270-.750.270-1.390.190-1.530-.080-.130-.290-.210-.610-.370z"/></svg>
+              <p>Nos encantará saber que nos acompañarás, permítenos preparar los detalles confirmando tu asistencia.</p>
+              <a class="btn" id="btnConfirmar" href="#" target="_blank" rel="noopener noreferrer">CONFIRMA AQUI</a>
+            </div>
+
+            <img class="bloques" src="img/baby-bloques.png" alt="Bloques con la palabra BABY" width="212" height="661" >
+          </div>
+        </section>
+
+        <!-- Dress code y regalo -->
+        <section class="detalles reveal">
+          <h3 class="script">Dress Code</h3>
+          <p class="dress">ASISTIR CON PRENDAS DE COLOR BEIGE O BLANCO</p>
+          <h3 class="script">Regalo</h3>
+          <p class="team team-nina">TEAM NIÑA: TRAER PAÑITOS HÚMEDOS DE RECIÉN NACIDO</p>
+          <p class="team team-nino">TEAM NIÑO: TRAER PAÑALES DE TODAS LAS TALLAS</p>
+        </section>
+
+        <footer class="pie">
+          <svg class="ramita ramita-izq" viewBox="0 0 80 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"><path d="M40 198C38 150 44 100 36 40"/><path d="M38 150c-14-4-22-14-24-26 12 2 22 10 24 26zM39 118c13-2 22-10 26-22-12 0-23 8-26 22zM37 88c-12-4-18-13-20-24 11 1 19 9 20 24zM36 62c10-3 17-10 19-19-9 0-17 7-19 19z"/><circle cx="36" cy="36" r="5"/></g></svg>
+          <img class="osos-final" src="img/osos-final.png" alt="Ositos con globos" width="1178" height="663" >
+          <svg class="ramita ramita-der" viewBox="0 0 80 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"><path d="M40 198C42 150 36 100 44 40"/><path d="M42 150c14-4 22-14 24-26-12 2-22 10-24 26zM41 118c-13-2-22-10-26-22 12 0 23 8 26 22zM43 88c12-4 18-13 20-24-11 1-19 9-20 24zM44 62c-10-3-17-10-19-19 9 0 17 7 19 19z"/><circle cx="44" cy="36" r="5"/></g></svg>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

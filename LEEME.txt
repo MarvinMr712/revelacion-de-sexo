@@ -1,0 +1,21 @@
+REVELACIÓN DE SEXO · invitación web (HTML + CSS + JS, sin frameworks)
+
+CÓMO ABRIRLA EN VISUAL STUDIO CODE
+1. Descomprime este .zip.
+2. En VS Code: Archivo > Abrir carpeta... y elige "revelacion-de-sexo".
+3. (Opcional) Instala la extensión "Live Server" y haz clic derecho en
+   index.html > "Open with Live Server". También funciona abriendo index.html
+   con doble clic.
+
+QUÉ EDITAR
+Todo lo editable está al inicio de js/script.js, dentro de CONFIG:
+ - fecha y hora del evento (también mueve la cuenta regresiva)
+ - ubicacion: texto y enlace de Google Maps (si lo dejas vacío, busca la dirección)
+ - whatsapp: número para el botón "CONFIRMA AQUI" (con código de país, sin +)
+   Mientras el número esté vacío, el botón muestra un aviso en vez de abrir WhatsApp.
+
+NOTA: las tipografías (Pinyon Script, Cormorant Garamond, Jost) se cargan desde
+Google Fonts, por eso hace falta internet para verlas con su estilo exacto.
+
+ESTRUCTURA
+index.html · css/styles.css · js/script.js · img/
