@@ -905,6 +905,10 @@ body.is-open .invitacion { display: block; animation: aparecer 1s ease both; }
 /* ==========================================================
    Responsivo
    ========================================================== */
+@media (max-width: 899px) {
+  .osito-gorra { top: 21cqw; }
+}
+
 @media (min-width: 830px) {
   .osita-globo { right: -9%; }
 }
